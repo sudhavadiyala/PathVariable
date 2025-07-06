@@ -45,7 +45,7 @@ public class BookingController {
     }
 
 
-    @PostMapping("/{bookingId:[\\d]+}")
+    @PutMapping("/{bookingId:[\\d]+}")
     public Booking updateBooking(@PathVariable Long bookingId,@RequestBody BookingUpdateRequestDto requestDto) {
        Booking booking = new Booking();
        booking.setId(bookingId);

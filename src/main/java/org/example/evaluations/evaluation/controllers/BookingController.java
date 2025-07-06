@@ -12,16 +12,18 @@ import java.util.List;
 import java.util.TimeZone;
 
 @RestController
+@RequestMapping("/booking")
 public class BookingController {
 
-    public Booking getBookingById(Long bookingId) {
+    @GetMapping("/{bookingId:[\\d]+}")
+    public Booking getBookingById(@PathVariable Long bookingId) {
        Booking booking = new Booking();
        booking.setId(bookingId);
        return booking;
     }
 
-
-    public Booking getBookingByGuestNameAndDate(String guestName, String date) {
+    @GetMapping("/guest/{guestName}/date/{date}")
+    public Booking getBookingByGuestNameAndDate(@PathVariable String guestName, @PathVariable String date) {
             Booking booking = new Booking();
             booking.setGuestName(guestName);
             Date Date = from(date);
@@ -31,7 +33,8 @@ public class BookingController {
     }
 
 
-    public List<Booking> listBookingsOfParticularDate(String date) {
+    @GetMapping("/date/{date}")
+    public List<Booking> listBookingsOfParticularDate(@PathVariable String date) {
        List<Booking> bookings = new ArrayList<>();
        Booking booking = new Booking();
         Date Date = from(date);
@@ -42,8 +45,8 @@ public class BookingController {
     }
 
 
-
-    public Booking updateBooking(Long bookingId,BookingUpdateRequestDto requestDto) {
+    @PostMapping("/{bookingId:[\\d]+}")
+    public Booking updateBooking(@PathVariable Long bookingId,@RequestBody BookingUpdateRequestDto requestDto) {
        Booking booking = new Booking();
        booking.setId(bookingId);
        booking.setGuestName(requestDto.getGuestName());
